@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowState | Contact Us</title>
+    <!-- Common global styles -->
+    <link rel="stylesheet" href="01_style.css">
+    <!-- Informational layouts -->
+    <link rel="stylesheet" href="info.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links left-nav">
+                <a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a>
+                <a href="ABOUT.html"><i class="fas fa-info-circle"></i> <span>About</span></a>
+                <a href="privacy.html"><i class="fas fa-shield-alt"></i> <span>Privacy</span></a>
+                <a href="contact.html" class="active"><i class="fas fa-envelope"></i> <span>Contact</span></a>
+            </div>
+            <div class="nav-links right-nav">
+                <a href="dashboard.html"><i class="fa fa-chart-line"></i> <span>Dashboard</span></a>
+                <a href="./profile.html"><i class="fa-regular fa-user"></i> <span>Profile</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="info-header">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you. Drop us a line.</p>
+        </div>
+
+        <div class="info-content info-content-slim">
+            <form id="contactForm" class="contact-form" action="mailto:sushantsahil@gmail.com" method="post" enctype="text/plain">
+                <div class="input-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="input-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </form>
+
+            <div style="text-align:center; margin-top:50px;">
+                <h2>Collaborate with Us</h2>
+                <p>Interested in working together? Whether you're a developer or designer, we'd love to partner.</p>
+                <div style="display:inline-block; text-align:left; background:rgba(255,255,255,0.03); padding:20px 30px; border-radius:12px; margin-top:20px;">
+                    <p style="margin-bottom:10px;"><i class="fas fa-at" style="color:#a855f7; width:30px;"></i> <a href="mailto:sushantsahil@gmail.com">sushantsahil@gmail.com</a></p>
+                    <p style="margin-bottom:0;"><i class="fas fa-phone" style="color:#a855f7; width:30px;"></i> 9192981450</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h1>FlowState</h1>              
+                <p>Your tasks, beautifully organized.</p>
+            </div>
+            <div class="footer-links">
+                <h2>Company</h2>
+                <ul>
+                    <li><a href="ABOUT.html">About Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 FlowState App. Crafted with passion.</p>
+        </div>
+    </footer>
+</body>
+</html>

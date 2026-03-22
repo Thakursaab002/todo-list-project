@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowState | Profile</title>
+    <!-- Use main styles for nav and background -->
+    <link rel="stylesheet" href="01_style.css">
+    <!-- Component styling -->
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links left-nav">
+                <a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a>
+                <a href="ABOUT.html"><i class="fas fa-info-circle"></i> <span>About</span></a>
+                <a href="create-task.html"><i class="fas fa-plus-circle"></i> <span>Create</span></a> 
+                <a href="cmanage task.html"><i class="fas fa-tasks"></i> <span>Manage</span></a> 
+            </div>
+            <div class="nav-links right-nav">
+                <a href="dashboard.html"><i class="fa fa-chart-line"></i> <span>Dashboard</span></a>
+                <a href="./profile.html" class="active"><i class="fa-regular fa-user"></i> <span>Profile</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="profile-container">
+            <div class="profile-avatar">
+                <img id="profilePicture" src="images/my-profile.jpg" alt="Profile Picture" onerror="this.src='https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y'">
+                <label class="upload-overlay" title="Upload Photo">
+                    <i class="fas fa-camera"></i>
+                    <input type="file" id="profileUpload" accept="image/*">
+                </label>
+            </div>
+            <h1 id="username">Guest User</h1>
+            <p id="email">Not logged in</p>
+            <button class="logout-button" id="logoutButton"><i class="fas fa-sign-out-alt"></i> Log Out</button>
+        </div>
+
+        <div class="task-history">
+            <h2><i class="fas fa-history"></i> Your History</h2>
+            <div id="taskList">
+                <p class="no-tasks-message">No tasks found. Start creating tasks!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loggedInUsername = localStorage.getItem("loggedInUser");
+        const users = JSON.parse(localStorage.getItem("users")) || [];
+        const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+        const matchedUser = users.find(user => user.username === loggedInUsername);
+
+        if (matchedUser) {
+            document.getElementById("username").textContent = matchedUser.username;
+            document.getElementById("email").textContent = matchedUser.email || "No email available";
+            if(matchedUser.profilePicture) {
+                document.getElementById("profilePicture").src = matchedUser.profilePicture;
+            }
+        } else {
+            // Wait shortly before redirecting so user sees UI briefly if bugged
+            setTimeout(() => {
+                alert("Please login to view your profile.");
+                window.location.href = "login.html";
+            }, 500);
+        }
+
+        function loadTaskHistory() {
+            const taskList = document.getElementById("taskList");
+            taskList.innerHTML = "";
+
+            if (tasks.length === 0) {
+                taskList.innerHTML = `<p class="no-tasks-message"><i class="fas fa-leaf"></i> It's quiet here. Create some tasks to build history!</p>`;
+                return;
+            }
+
+            tasks.forEach(task => {
+                const taskItem = document.createElement("div");
+                taskItem.className = "task-item";
+                taskItem.innerHTML = `
+                    <p><strong>Title:</strong> ${task.title}</p>
+                    <p><strong>Description:</strong> ${task.description}</p>
+                    <p><strong>Target Date:</strong> ${task.dueDate}</p>
+                    <p><strong>Status:</strong> <span style="color:${task.completed ? '#34d399' : '#fbbf24'}">${task.completed ? "Mastered <i class='fas fa-check-circle'></i>" : "In Progress <i class='fas fa-spinner'></i>"}</span></p>
+                `;
+                taskList.appendChild(taskItem);
+            });
+        }
+
+        document.getElementById("profileUpload").addEventListener("change", (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const imageUrl = reader.result;
+                    if(matchedUser) {
+                        matchedUser.profilePicture = imageUrl;
+                        localStorage.setItem("users", JSON.stringify(users));
+                    }
+                    document.getElementById("profilePicture").src = imageUrl;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        loadTaskHistory();
+
+        document.getElementById("logoutButton").addEventListener("click", () => {
+            localStorage.removeItem("loggedInUser");
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+</html>

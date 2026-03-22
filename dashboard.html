@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowState | Dashboard</title>
+    <!-- Core styles for global body/nav -->
+    <link rel="stylesheet" href="01_style.css">
+    <!-- Component styles -->
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links left-nav">
+                <a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a>
+                <a href="ABOUT.html"><i class="fas fa-info-circle"></i> <span>About</span></a>
+                <a href="create-task.html"><i class="fas fa-plus-circle"></i> <span>Create</span></a> 
+                <a href="cmanage task.html"><i class="fas fa-tasks"></i> <span>Manage</span></a> 
+            </div>
+            <div class="nav-links right-nav">
+                <a href="dashboard.html" class="active"><i class="fa fa-chart-line"></i> <span>Dashboard</span></a>
+                <a href="./profile.html"><i class="fa-regular fa-user"></i> <span>Profile</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="header-text">
+            <h1>Your Insights</h1>
+            <p style="color:#94a3b8; font-size:1.15rem; margin-top:10px;">Track your productivity and manage task completions efficiently.</p>
+        </div>
+
+        <div class="task-container">
+            <h2><i class="fas fa-history"></i> Task History</h2>
+            <div id="taskList" class="task-list"></div>
+        </div>
+    </div>
+
+    <script>
+        function loadTasks() {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            const taskList = document.getElementById('taskList');
+            taskList.innerHTML = '';
+
+            if (tasks.length === 0) {
+                taskList.innerHTML = '<p style="color:#94a3b8; text-align:center; padding:30px;">No tasks found. Create a task to get started!</p>';
+                return;
+            }
+
+            tasks.forEach((task, index) => {
+                const taskItem = document.createElement('div');
+                taskItem.classList.add('task-item');
+                
+                let completedHTML = '';
+                if (task.completed) {
+                    taskItem.classList.add('completed');
+                    completedHTML = `<div class="reward-badge"><i class="fas fa-trophy"></i> Mastered!</div>`;
+                }
+
+                taskItem.innerHTML = `
+                    <div class="task-details">
+                        <h3>${task.title}</h3>
+                        <p><strong>Description:</strong> ${task.description}</p>
+                        <p><strong>Due Date:</strong> ${task.dueDate}</p>
+                        <p><strong>Priority:</strong> <span style="text-transform: capitalize;">${task.priority}</span></p>
+                        ${completedHTML}
+                    </div>
+                    <div class="task-actions">
+                        <button class="complete-btn" onclick="toggleComplete(${index})">
+                            <i class="fas ${task.completed ? 'fa-undo' : 'fa-check'}"></i> ${task.completed ? "Reopen" : "Complete"}
+                        </button>
+                        <button class="delete-btn" onclick="deleteTask(${index})"><i class="fas fa-trash-alt"></i> Delete</button>
+                    </div>
+                `;
+
+                taskList.appendChild(taskItem);
+            });
+        }
+
+        function toggleComplete(index) {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            tasks[index].completed = !tasks[index].completed;
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            loadTasks();
+        }
+
+        function deleteTask(index) {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            tasks.splice(index, 1);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            loadTasks();
+        }
+
+        window.onload = loadTasks;
+    </script>
+</body>
+</html>

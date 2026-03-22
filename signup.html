@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowState | Sign Up</title>
+    <link rel="stylesheet" href="signup.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="login-box">
+            <form id="signup-form" method="POST">
+                <h2>Create Account</h2>
+                
+                <div class="input-box">
+                    <input type="text" id="username" name="username" required>
+                    <label for="username">Username</label>
+                    <span class="icon"><i class="fas fa-user"></i></span>
+                    <div id="username-error" class="error-message"></div>
+                </div>
+                
+                <div class="input-box">
+                    <input type="email" id="email" name="email" required>
+                    <label for="email">Email Address</label>
+                    <span class="icon"><i class="fas fa-envelope"></i></span>
+                    <div id="email-error" class="error-message"></div>
+                </div>
+        
+                <div class="input-box">
+                    <input type="password" id="password" name="password" required>
+                    <label for="password">Password</label>
+                    <span class="icon"><i class="fas fa-lock"></i></span>
+                    <div id="password-error" class="error-message"></div>
+                </div>
+        
+                <div class="input-box">
+                    <input type="password" id="confirm-password" name="confirm-password" required>
+                    <label for="confirm-password">Confirm Password</label>
+                    <span class="icon"><i class="fas fa-shield-alt"></i></span>
+                    <div id="confirm-password-error" class="error-message"></div>
+                </div>
+        
+                <div class="remember-forgot">
+                    <label><input type="checkbox" name="terms" required> I agree to the <a href="Conditions.html">Terms</a></label>
+                </div>
+        
+                <button type="submit">Join FlowState</button>
+        
+                <div class="register-link">
+                    <p>Already have an account? <a href="login.html">Sign In</a></p>
+                    <p style="margin-top:10px;"><a href="index.html" style="color:#94a3b8; font-weight:400;"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("signup-form");
+        document.getElementById("username").addEventListener("input", () => validateUsername());
+        document.getElementById("email").addEventListener("input", () => validateEmail());
+        document.getElementById("password").addEventListener("input", () => validatePassword());
+        document.getElementById("confirm-password").addEventListener("input", () => validateConfirmPassword());
+
+        function validateUsername() {
+            const username = document.getElementById("username").value;
+            const usernamePattern = /^[\w\d_]+$/;
+            const usernameError = document.getElementById("username-error");
+            if (username && !usernamePattern.test(username)) {
+                usernameError.textContent = "Only letters, digits, or underscores.";
+            } else {
+                usernameError.textContent = "";
+            }
+        }
+
+        function validateEmail() {
+            const email = document.getElementById("email").value;
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const emailError = document.getElementById("email-error");
+            if (email && !emailPattern.test(email)) {
+                emailError.textContent = "Please enter a valid email address.";
+            } else {
+                emailError.textContent = "";
+            }
+        }
+        
+        function validatePassword() {
+            const password = document.getElementById("password").value;
+            const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%?&])[A-Za-z\d@$!%?&]{8,}$/;
+            const passwordError = document.getElementById("password-error");
+            if (password && !passwordPattern.test(password)) {
+                passwordError.textContent = "Min 8 chars, 1 uppercase, 1 number, 1 special char.";
+            } else {
+                passwordError.textContent = "";
+            }
+        }
+
+        function validateConfirmPassword() {
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirm-password").value;
+            const confirmPasswordError = document.getElementById("confirm-password-error");
+            if (confirmPassword && confirmPassword !== password) {
+                confirmPasswordError.textContent = "Passwords do not match.";
+            } else {
+                confirmPasswordError.textContent = "";
+            }
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            validateUsername();
+            validateEmail();
+            validatePassword();
+            validateConfirmPassword();
+
+            if (
+                document.getElementById("username-error").textContent ||
+                document.getElementById("email-error").textContent ||
+                document.getElementById("password-error").textContent ||
+                document.getElementById("confirm-password-error").textContent
+            ) {
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+            if (users.some(user => user.email === email)) {
+                alert("Email is already registered. Please login.");
+                return;
+            }
+            if (users.some(user => user.username === username)) {
+                alert("Username is taken. Choose a different one.");
+                return;
+            }
+
+            users.push({ username, email, password });
+            localStorage.setItem("users", JSON.stringify(users));
+
+            // Instant redirect is often preferred in modern flows or use custom styled modal.
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+</html>
